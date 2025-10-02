@@ -270,6 +270,14 @@ Preferred communication style: Simple, everyday language.
 
 ## Recent Changes (October 2025)
 
+### Appointment System Enhancements (Latest)
+- Enhanced CreateAppointmentDialog to show ALL clients with cases (not just from open cases)
+- Added context-aware appointment creation from case detail pages
+- Implemented defaultClientId and defaultCaseId props for dialog pre-population
+- Added "Create Appointment" button on CaseDetailPage that pre-fills client and case information
+- Fixed form state management to properly reset all fields on dialog open/close while preserving defaults
+- Improved UX by preventing stale form values when reopening the dialog
+
 ### Appointment System Implementation
 - Created lawyer appointment creation feature with CreateAppointmentDialog component
 - Integrated Resend email service for sending appointment confirmation emails to clients
