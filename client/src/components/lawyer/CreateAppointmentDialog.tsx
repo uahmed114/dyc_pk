@@ -10,6 +10,7 @@ import { useAuth } from '@/contexts/auth';
 import { useToast } from '@/hooks/use-toast';
 import { supabase } from '@/integrations/supabase/client';
 import { useQuery } from '@tanstack/react-query';
+import { queryClient } from '@/lib/queryClient';
 
 interface CreateAppointmentDialogProps {
   triggerButton?: React.ReactNode;
@@ -115,38 +116,48 @@ export const CreateAppointmentDialog = ({ triggerButton }: CreateAppointmentDial
       // Get client details for email
       const selectedClient = clients.find((c: any) => c.id === formData.clientId);
 
-      // Send email notification
+      // Send email notification with authentication
       if (selectedClient?.email) {
         try {
-          const response = await fetch('/api/appointments/send-confirmation', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-              clientEmail: selectedClient.email,
-              clientName: `${selectedClient.first_name} ${selectedClient.last_name}`,
-              lawyerName: `${user.user_metadata?.first_name} ${user.user_metadata?.last_name}`,
-              appointmentTitle: formData.title,
-              appointmentDate: startDateTime.toLocaleDateString('en-US', {
-                weekday: 'long',
-                year: 'numeric',
-                month: 'long',
-                day: 'numeric'
+          // Get auth token
+          const { data: { session } } = await supabase.auth.getSession();
+          if (!session?.access_token) {
+            console.error('No auth token available for email notification');
+          } else {
+            const response = await fetch('/api/appointments/send-confirmation', {
+              method: 'POST',
+              headers: { 
+                'Content-Type': 'application/json',
+                'Authorization': `Bearer ${session.access_token}`
+              },
+              body: JSON.stringify({
+                clientEmail: selectedClient.email,
+                clientName: `${selectedClient.first_name} ${selectedClient.last_name}`,
+                lawyerName: `${user.user_metadata?.first_name} ${user.user_metadata?.last_name}`,
+                lawyerId: user.id,
+                appointmentTitle: formData.title,
+                appointmentDate: startDateTime.toLocaleDateString('en-US', {
+                  weekday: 'long',
+                  year: 'numeric',
+                  month: 'long',
+                  day: 'numeric'
+                }),
+                appointmentTime: `${startDateTime.toLocaleTimeString('en-US', {
+                  hour: '2-digit',
+                  minute: '2-digit'
+                })} - ${endDateTime.toLocaleTimeString('en-US', {
+                  hour: '2-digit',
+                  minute: '2-digit'
+                })}`,
+                location: formData.location,
+                meetingType: formData.meetingType,
+                description: formData.description,
               }),
-              appointmentTime: `${startDateTime.toLocaleTimeString('en-US', {
-                hour: '2-digit',
-                minute: '2-digit'
-              })} - ${endDateTime.toLocaleTimeString('en-US', {
-                hour: '2-digit',
-                minute: '2-digit'
-              })}`,
-              location: formData.location,
-              meetingType: formData.meetingType,
-              description: formData.description,
-            }),
-          });
+            });
 
-          if (!response.ok) {
-            console.error('Failed to send confirmation email');
+            if (!response.ok) {
+              console.error('Failed to send confirmation email');
+            }
           }
         } catch (emailError) {
           console.error('Error sending email:', emailError);
@@ -157,6 +168,10 @@ export const CreateAppointmentDialog = ({ triggerButton }: CreateAppointmentDial
         title: 'Appointment Created',
         description: `Appointment with ${selectedClient?.first_name} ${selectedClient?.last_name} has been created and confirmed.`,
       });
+
+      // Invalidate queries to refresh appointment lists
+      await queryClient.invalidateQueries({ queryKey: ['/api/appointments'] });
+      await queryClient.invalidateQueries({ queryKey: ['/api/lawyer/appointments'] });
 
       setOpen(false);
       setFormData({
@@ -170,9 +185,6 @@ export const CreateAppointmentDialog = ({ triggerButton }: CreateAppointmentDial
         location: '',
         meetingType: 'in-person',
       });
-
-      // Refresh the page to show new appointment
-      window.location.reload();
     } catch (error) {
       console.error('Error creating appointment:', error);
       toast({

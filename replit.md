@@ -267,3 +267,19 @@ Preferred communication style: Simple, everyday language.
 - **Implementation**: Static routes + dynamic lawyer profiles
 - **Update Frequency**: Automated regeneration
 - **Purpose**: Search engine crawling optimization
+
+## Recent Changes (October 2025)
+
+### Appointment System Implementation
+- Created lawyer appointment creation feature with CreateAppointmentDialog component
+- Integrated Resend email service for sending appointment confirmation emails to clients
+- Added secure authenticated API endpoints at `/api/appointments/send-confirmation` and `/api/messages/notify-client`
+- Implemented /appointments route for viewing all appointments (clients and lawyers)
+- Added "Create Appointment" button to lawyer dashboard
+- Secured email endpoints with Supabase JWT authentication and lawyer ownership verification
+- Replaced page reload with React Query cache invalidation for better UX
+
+### Previous Changes
+- Successfully applied lawyer verification migration to production
+- Fixed critical UUID-based name_label implementation to prevent lawyer profile collisions
+- Enhanced ContactLawyerDialog with improved success handling
