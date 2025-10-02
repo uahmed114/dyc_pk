@@ -1,4 +1,4 @@
-
+import { lazy, Suspense } from "react";
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -8,42 +8,43 @@ import { AuthProvider } from "@/contexts/auth/AuthProvider";
 import ScrollToTop from "./components/ScrollToTop";
 import CookieConsent from "./components/CookieConsent";
 
-// Import pages
+// Eager load critical pages for first paint
 import Index from "./pages/Index";
 import SignIn from "./pages/SignIn";
 import SignUp from "./pages/SignUp";
 import LawyerSignIn from "./pages/LawyerSignIn";
-import LawyerSignUp from "./pages/LawyerSignUp";
-import Account from "./pages/Account";
-import SearchPage from "./pages/SearchPage";
-import FindLawyers from "./pages/FindLawyers";
-import PracticeAreas from "./pages/PracticeAreas";
-import PracticeAreaDetail from "./pages/PracticeAreaDetail";
-import LawyerProfile from "./pages/LawyerProfile";
-import ClientDashboard from "./pages/ClientDashboard";
-import CreateCase from "./pages/CreateCase";
-import LawyerNewCase from "./pages/LawyerNewCase";
-import CaseDetail from "./pages/CaseDetail";
-import CaseMessages from "./pages/CaseMessages";
-import Messages from "./pages/Messages";
-
-import LawyerDashboard from "./pages/LawyerDashboard";
-import LawyerResources from "./pages/LawyerResources";
-import LegalAdvice from "./pages/LegalAdvice";
-import ContactUs from "./pages/ContactUs";
-import AboutUs from "./pages/AboutUs";
-import FAQ from "./pages/FAQ";
-import Privacy from "./pages/Privacy";
-import Terms from "./pages/Terms";
-import Cookies from "./pages/Cookies";
-import Careers from "./pages/Careers";
-import Disclaimer from "./pages/Disclaimer";
-import EditorialPolicy from "./pages/EditorialPolicy";
-import AdvertisingPolicy from "./pages/AdvertisingPolicy";
-import Sitemap from "./pages/Sitemap";
-import Blog from "./pages/Blog";
-import BlogPost from "./pages/BlogPost";
 import NotFound from "./pages/NotFound";
+
+// Lazy load secondary pages for code splitting
+const LawyerSignUp = lazy(() => import("./pages/LawyerSignUp"));
+const Account = lazy(() => import("./pages/Account"));
+const SearchPage = lazy(() => import("./pages/SearchPage"));
+const FindLawyers = lazy(() => import("./pages/FindLawyers"));
+const PracticeAreas = lazy(() => import("./pages/PracticeAreas"));
+const PracticeAreaDetail = lazy(() => import("./pages/PracticeAreaDetail"));
+const LawyerProfile = lazy(() => import("./pages/LawyerProfile"));
+const ClientDashboard = lazy(() => import("./pages/ClientDashboard"));
+const CreateCase = lazy(() => import("./pages/CreateCase"));
+const LawyerNewCase = lazy(() => import("./pages/LawyerNewCase"));
+const CaseDetail = lazy(() => import("./pages/CaseDetail"));
+const CaseMessages = lazy(() => import("./pages/CaseMessages"));
+const Messages = lazy(() => import("./pages/Messages"));
+const LawyerDashboard = lazy(() => import("./pages/LawyerDashboard"));
+const LawyerResources = lazy(() => import("./pages/LawyerResources"));
+const LegalAdvice = lazy(() => import("./pages/LegalAdvice"));
+const ContactUs = lazy(() => import("./pages/ContactUs"));
+const AboutUs = lazy(() => import("./pages/AboutUs"));
+const FAQ = lazy(() => import("./pages/FAQ"));
+const Privacy = lazy(() => import("./pages/Privacy"));
+const Terms = lazy(() => import("./pages/Terms"));
+const Cookies = lazy(() => import("./pages/Cookies"));
+const Careers = lazy(() => import("./pages/Careers"));
+const Disclaimer = lazy(() => import("./pages/Disclaimer"));
+const EditorialPolicy = lazy(() => import("./pages/EditorialPolicy"));
+const AdvertisingPolicy = lazy(() => import("./pages/AdvertisingPolicy"));
+const Sitemap = lazy(() => import("./pages/Sitemap"));
+const Blog = lazy(() => import("./pages/Blog"));
+const BlogPost = lazy(() => import("./pages/BlogPost"));
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -53,6 +54,13 @@ const queryClient = new QueryClient({
     },
   },
 });
+
+// Loading fallback component for lazy-loaded routes
+const PageLoader = () => (
+  <div className="flex items-center justify-center min-h-screen">
+    <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary"></div>
+  </div>
+);
 
 function App() {
   return (
@@ -64,7 +72,8 @@ function App() {
           <AuthProvider>
             <ScrollToTop />
             <CookieConsent />
-            <Routes>
+            <Suspense fallback={<PageLoader />}>
+              <Routes>
               <Route path="/" element={<Index />} />
               <Route path="/sign-in" element={<SignIn />} />
               <Route path="/sign-up" element={<SignUp />} />
@@ -102,6 +111,7 @@ function App() {
               <Route path="/blog/:slug" element={<BlogPost />} />
               <Route path="*" element={<NotFound />} />
             </Routes>
+            </Suspense>
           </AuthProvider>
         </BrowserRouter>
       </TooltipProvider>
