@@ -24,28 +24,30 @@ const formSchema = z.object({
 });
 
 const LawyerSignIn = () => {
-  const { user, signIn, signInWithGoogle, userType, isLawyer } = useAuth();
+  const { user, signIn, signInWithGoogle, userType, isLawyer, profileLoading } = useAuth();
   const navigate = useNavigate();
   const { toast } = useToast();
   const [isSubmitting, setIsSubmitting] = useState(false);
 
-  // Redirect if already signed in
+  // Redirect if already signed in - wait for profile to load before checking
   useEffect(() => {
-    if (user) {
+    // Only check redirect when user is authenticated AND profile loading is complete
+    if (user && !profileLoading) {
       if (isLawyer()) {
+        // User is confirmed lawyer, redirect to dashboard
         navigate('/lawyer-dashboard');
       } else {
-        // If signed in but not as a lawyer, show a message and redirect
+        // User is not a lawyer (or profile failed to load)
+        // Show error and redirect to general sign-in
         toast({
           title: "Access restricted",
           description: "Your account is not registered as a lawyer. Please sign in with a lawyer account.",
           variant: "destructive",
         });
-        // Force sign out if not a lawyer
-        navigate('/signin');
+        navigate('/sign-in');
       }
     }
-  }, [user, userType, navigate, isLawyer, toast]);
+  }, [user, profileLoading, navigate, isLawyer, toast]);
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
