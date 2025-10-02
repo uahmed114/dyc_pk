@@ -2,9 +2,9 @@
 import React from "react";
 import { SafeAvatar } from "@/components/ui/safe-avatar";
 import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
-import { MapPin, Phone, MessageSquare, Star, Calendar, Building } from "lucide-react";
+import { MapPin, Star, Calendar, Building } from "lucide-react";
 import { LawyerProfile } from "./lawyer-card";
+import { ContactLawyerDialog } from "./ContactLawyerDialog";
 
 interface LawyerProfileHeaderProps {
   lawyer: LawyerProfile;
@@ -67,14 +67,11 @@ const LawyerProfileHeader: React.FC<LawyerProfileHeaderProps> = ({ lawyer }) => 
         )}
       </div>
       <div className="md:ml-auto flex flex-col sm:flex-row gap-3">
-        <Button className="flex items-center gap-2">
-          <Phone className="h-4 w-4" />
-          <span>Call Now</span>
-        </Button>
-        <Button variant="outline" className="bg-brand-600 border-brand-500 text-white hover:bg-brand-700 flex items-center gap-2">
-          <MessageSquare className="h-4 w-4" />
-          <span>Message</span>
-        </Button>
+        <ContactLawyerDialog 
+          lawyerId={lawyer.id} 
+          lawyerName={lawyer.name}
+          lawyerPhone={lawyer.phoneNumber}
+        />
       </div>
     </>
   );

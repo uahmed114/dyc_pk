@@ -111,17 +111,18 @@ export const ContactLawyerDialog = ({ lawyerId, lawyerName, lawyerPhone, consult
         // Don't throw here as the main functionality succeeded
       }
 
-      toast({
-        title: "Message Sent Successfully",
-        description: `Your message has been sent to ${lawyerName}. They will respond soon.`,
-      });
-
       setOpen(false);
       setMessage('');
       setCaseTitle('');
 
-      // Navigate to the new case
-      navigate(`/case/${caseData.id}`);
+      // Show success message and navigate to messages
+      toast({
+        title: "Message Sent Successfully",
+        description: `Your message has been sent to ${lawyerName}. You can view the conversation in your messages.`,
+      });
+
+      // Navigate to messages instead of the case page
+      navigate('/messages');
     } catch (error) {
       console.error('Error sending message:', error);
       toast({
