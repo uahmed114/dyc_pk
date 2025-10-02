@@ -11,6 +11,7 @@ import {
 } from '@/components/ui/dropdown-menu';
 import { useAuth } from '@/contexts/auth';
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
+import { MessageSquare } from 'lucide-react';
 
 interface UserMenuProps {
   handleSignOut: () => void;
@@ -49,6 +50,12 @@ const UserMenu = ({ handleSignOut }: UserMenuProps) => {
             </div>
           </div>
           <DropdownMenuSeparator />
+          <DropdownMenuItem asChild>
+            <Link to="/messages" className="flex items-center" data-testid="link-messages">
+              <MessageSquare className="h-4 w-4 mr-2" />
+              Messages
+            </Link>
+          </DropdownMenuItem>
           <DropdownMenuItem asChild>
             <Link to="/account">Account</Link>
           </DropdownMenuItem>
