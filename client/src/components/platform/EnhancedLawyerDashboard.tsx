@@ -22,6 +22,7 @@ import { Case, Appointment, LawyerDashboardStats } from '@/types/lawyer-client-p
 import { useToast } from '@/hooks/use-toast';
 import { Link } from 'react-router-dom';
 import { LawyerAdminNavigation } from '@/components/admin/LawyerAdminNavigation';
+import { CreateAppointmentDialog } from '@/components/lawyer/CreateAppointmentDialog';
 
 const EnhancedLawyerDashboard = () => {
   const { user } = useAuth();
@@ -133,6 +134,7 @@ const EnhancedLawyerDashboard = () => {
           <p className="text-muted-foreground">Manage your clients, cases, and practice</p>
         </div>
         <div className="flex space-x-2">
+          <CreateAppointmentDialog />
           <Button variant="outline" asChild>
             <Link to="/lawyer/profile">Update Profile</Link>
           </Button>

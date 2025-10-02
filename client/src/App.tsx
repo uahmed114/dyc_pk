@@ -29,6 +29,7 @@ const LawyerNewCase = lazy(() => import("./pages/LawyerNewCase"));
 const CaseDetail = lazy(() => import("./pages/CaseDetail"));
 const CaseMessages = lazy(() => import("./pages/CaseMessages"));
 const Messages = lazy(() => import("./pages/Messages"));
+const Appointments = lazy(() => import("./pages/Appointments"));
 const LawyerDashboard = lazy(() => import("./pages/LawyerDashboard"));
 const LawyerResources = lazy(() => import("./pages/LawyerResources"));
 const LegalAdvice = lazy(() => import("./pages/LegalAdvice"));
@@ -91,6 +92,7 @@ function App() {
               <Route path="/case/:id" element={<CaseDetail />} />
               <Route path="/case/:id/messages" element={<CaseMessages />} />
               <Route path="/messages" element={<Messages />} />
+              <Route path="/appointments" element={<Appointments />} />
               
               <Route path="/lawyer-dashboard" element={<LawyerDashboard />} />
               <Route path="/lawyer/cases/new" element={<LawyerNewCase />} />
