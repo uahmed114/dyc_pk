@@ -28,12 +28,6 @@ import CaseMessages from "./pages/CaseMessages";
 import Messages from "./pages/Messages";
 
 import LawyerDashboard from "./pages/LawyerDashboard";
-import AdminDashboard from "./pages/AdminDashboard";
-import AdminUsers from "./pages/AdminUsers";
-import BioDataExtraction from "./pages/BioDataExtraction";
-import BatchPhotoExtraction from "./pages/BatchPhotoExtraction";
-import PhotoExtractionTest from "./pages/PhotoExtractionTest";
-import TestPhotoExtraction from "./pages/TestPhotoExtraction";
 import LawyerResources from "./pages/LawyerResources";
 import LegalAdvice from "./pages/LegalAdvice";
 import ContactUs from "./pages/ContactUs";
@@ -50,13 +44,6 @@ import Sitemap from "./pages/Sitemap";
 import Blog from "./pages/Blog";
 import BlogPost from "./pages/BlogPost";
 import NotFound from "./pages/NotFound";
-import { AdsManagement } from "@/components/admin/AdsManagement";
-import LawyerAdminFeatureStatus from "./pages/admin/LawyerAdminFeatureStatus";
-import LawyerAdminDebug from "./pages/admin/LawyerAdminDebug";
-import LawyerAdminTestCases from "./pages/admin/LawyerAdminTestCases";
-import LawyerAdminTestAppointments from "./pages/admin/LawyerAdminTestAppointments";
-import LawyerAdminPlatformHealth from "./pages/admin/LawyerAdminPlatformHealth";
-import LawyerManagement from "./pages/admin/LawyerManagement";
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -98,19 +85,6 @@ function App() {
               
               <Route path="/lawyer-dashboard" element={<LawyerDashboard />} />
               <Route path="/lawyer/cases/new" element={<LawyerNewCase />} />
-              <Route path="/lawyer-dashboard/admin/feature-status" element={<LawyerAdminFeatureStatus />} />
-              <Route path="/lawyer-dashboard/admin/debug" element={<LawyerAdminDebug />} />
-              <Route path="/lawyer-dashboard/admin/test-cases" element={<LawyerAdminTestCases />} />
-              <Route path="/lawyer-dashboard/admin/test-appointments" element={<LawyerAdminTestAppointments />} />
-              <Route path="/lawyer-dashboard/admin/platform-health" element={<LawyerAdminPlatformHealth />} />
-              <Route path="/admin-dashboard" element={<AdminDashboard />} />
-              <Route path="/admin-users" element={<AdminUsers />} />
-              <Route path="/admin/lawyer-management" element={<LawyerManagement />} />
-              <Route path="/admin/ads" element={<AdsManagement />} />
-              <Route path="/bio-data-extraction" element={<BioDataExtraction />} />
-              <Route path="/batch-photo-extraction" element={<BatchPhotoExtraction />} />
-              <Route path="/photo-extraction-test" element={<PhotoExtractionTest />} />
-              <Route path="/test-photo-extraction" element={<TestPhotoExtraction />} />
               <Route path="/lawyer-resources" element={<LawyerResources />} />
               <Route path="/legal-advice" element={<LegalAdvice />} />
               <Route path="/contact-us" element={<ContactUs />} />

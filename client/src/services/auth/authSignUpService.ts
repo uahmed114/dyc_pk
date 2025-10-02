@@ -11,13 +11,6 @@ export const authSignUpService = {
    * Sign up with email and password - automatically signs in user after registration
    */
   signUp: async (email: string, password: string, firstName: string, lastName: string, userType: UserType) => {
-      email,
-      firstName,
-      lastName,
-      userType,
-      passwordLength: password?.length
-    });
-    
     try {
       // Enhanced input validation
       if (!email || !password || !firstName || !lastName) {
@@ -49,15 +42,6 @@ export const authSignUpService = {
       if (!validUserTypes.includes(userType)) {
         throw new Error('Invalid user type');
       }
-
-        email: email.trim().toLowerCase(),
-        passwordLength: password?.length,
-        userData: {
-          first_name: firstName.trim(),
-          last_name: lastName.trim(),
-          user_type: userType
-        }
-      });
 
       // Sign up the user - disable email confirmation for testing
       const { data, error } = await supabase.auth.signUp({
@@ -114,10 +98,6 @@ export const authSignUpService = {
         description: "You have been signed in successfully!",
       });
     } catch (error) {
-        error,
-        message: error instanceof Error ? error.message : 'Unknown error',
-        stack: error instanceof Error ? error.stack : undefined
-      });
       throw error;
     }
   }

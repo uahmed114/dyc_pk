@@ -24,7 +24,7 @@ export const AdUnit: React.FC<AdUnitProps> = ({ adType, position, page, classNam
           .eq('is_active', true)
           .eq('ad_type', adType)
           .eq('position', position)
-          .or(`pages @> '["${page}"]', pages @> '["all"]'`)
+          .or(`pages.cs.{"${page}"},pages.cs.{"all"}`)
           .order('created_at', { ascending: false })
           .limit(1);
 

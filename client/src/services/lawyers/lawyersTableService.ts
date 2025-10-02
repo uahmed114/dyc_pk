@@ -86,12 +86,6 @@ export const searchLawyersTable = async (filters: {
     }
 
     const { data, error, count } = await query;
-    
-      dataLength: data?.length || 0, 
-      count, 
-      error: error?.message,
-      firstRecord: data?.[0] 
-    });
 
     if (error) {
       console.error('❌ Supabase query error:', error);
