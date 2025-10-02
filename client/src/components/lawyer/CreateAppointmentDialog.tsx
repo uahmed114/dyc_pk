@@ -67,17 +67,20 @@ export const CreateAppointmentDialog = ({ triggerButton, defaultClientId, defaul
     }
   }, [open, defaultClientId, defaultCaseId]);
 
-  // Fetch lawyer's cases to get clients (all statuses, not just open)
-  const { data: cases = [] } = useQuery({
-    queryKey: ['/api/lawyer/cases', user?.id],
+  // Fetch lawyer's active cases (open and in-progress) to get clients
+  const { data: cases = [], isLoading } = useQuery({
+    queryKey: ['/api/lawyer/cases', user?.id, 'active', defaultCaseId],
     queryFn: async () => {
       if (!user) return [];
-      const { data, error } = await supabase
+      
+      // Fetch active cases
+      const { data: activeCases, error: activeCasesError } = await supabase
         .from('cases')
         .select(`
           id,
           title,
           client_id,
+          status,
           profiles:client_id (
             id,
             first_name,
@@ -86,10 +89,39 @@ export const CreateAppointmentDialog = ({ triggerButton, defaultClientId, defaul
           )
         `)
         .eq('lawyer_id', user.id)
+        .in('status', ['open', 'in_progress'])
         .order('created_at', { ascending: false });
 
-      if (error) throw error;
-      return data || [];
+      if (activeCasesError) throw activeCasesError;
+      
+      let allCases = activeCases || [];
+      
+      // If a default case is provided and not already in the list, fetch and include it
+      if (defaultCaseId && !allCases.find(c => c.id === defaultCaseId)) {
+        const { data: defaultCase, error: defaultCaseError } = await supabase
+          .from('cases')
+          .select(`
+            id,
+            title,
+            client_id,
+            status,
+            profiles:client_id (
+              id,
+              first_name,
+              last_name,
+              email
+            )
+          `)
+          .eq('id', defaultCaseId)
+          .eq('lawyer_id', user.id)
+          .single();
+        
+        if (!defaultCaseError && defaultCase) {
+          allCases = [defaultCase, ...allCases];
+        }
+      }
+      
+      return allCases;
     },
     enabled: !!user && open,
   });
@@ -257,11 +289,21 @@ export const CreateAppointmentDialog = ({ triggerButton, defaultClientId, defaul
                 <SelectValue placeholder="Select a client" />
               </SelectTrigger>
               <SelectContent>
-                {clients.map((client: any) => (
-                  <SelectItem key={client.id} value={client.id}>
-                    {client.first_name} {client.last_name}
-                  </SelectItem>
-                ))}
+                {isLoading ? (
+                  <div className="p-2 text-sm text-muted-foreground text-center">
+                    Loading clients...
+                  </div>
+                ) : clients.length === 0 ? (
+                  <div className="p-2 text-sm text-muted-foreground text-center">
+                    No clients with active cases found
+                  </div>
+                ) : (
+                  clients.map((client: any) => (
+                    <SelectItem key={client.id} value={client.id}>
+                      {client.first_name} {client.last_name} ({client.email})
+                    </SelectItem>
+                  ))
+                )}
               </SelectContent>
             </Select>
           </div>
@@ -274,11 +316,21 @@ export const CreateAppointmentDialog = ({ triggerButton, defaultClientId, defaul
                   <SelectValue placeholder="Select a case" />
                 </SelectTrigger>
                 <SelectContent>
-                  {clientCases.map((caseItem: any) => (
-                    <SelectItem key={caseItem.id} value={caseItem.id}>
-                      {caseItem.title}
-                    </SelectItem>
-                  ))}
+                  {isLoading ? (
+                    <div className="p-2 text-sm text-muted-foreground text-center">
+                      Loading cases...
+                    </div>
+                  ) : clientCases.length === 0 ? (
+                    <div className="p-2 text-sm text-muted-foreground text-center">
+                      No active cases found for this client
+                    </div>
+                  ) : (
+                    clientCases.map((caseItem: any) => (
+                      <SelectItem key={caseItem.id} value={caseItem.id}>
+                        {caseItem.title}
+                      </SelectItem>
+                    ))
+                  )}
                 </SelectContent>
               </Select>
             </div>

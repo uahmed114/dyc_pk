@@ -271,11 +271,14 @@ Preferred communication style: Simple, everyday language.
 ## Recent Changes (October 2025)
 
 ### Appointment System Enhancements (Latest)
-- Enhanced CreateAppointmentDialog to show ALL clients with cases (not just from open cases)
+- Enhanced CreateAppointmentDialog to show clients with active cases (open and in_progress status)
+- Added logic to include default case even if not active when opening from case detail page
+- Added client email display in dropdown for easier identification: "First Last (email@example.com)"
 - Added context-aware appointment creation from case detail pages
 - Implemented defaultClientId and defaultCaseId props for dialog pre-population
 - Added "Create Appointment" button on CaseDetailPage that pre-fills client and case information
 - Fixed form state management to properly reset all fields on dialog open/close while preserving defaults
+- Added loading states and helpful empty state messages for both client and case dropdowns
 - Improved UX by preventing stale form values when reopening the dialog
 
 ### Appointment System Implementation
