@@ -37,7 +37,6 @@ export const useOptimizedSearch = (initialFilters: SearchFilters = {}) => {
       try {
         const v2Access = await checkV2TableAccess();
         setUsingV2Table(v2Access);
-        console.log('V2 table accessible:', v2Access);
       } catch (error) {
         console.error('Error checking V2 table access:', error);
         setUsingV2Table(false);
@@ -54,7 +53,6 @@ export const useOptimizedSearch = (initialFilters: SearchFilters = {}) => {
     // Check cache first
     const cachedResult = getCachedResult(key);
     if (cachedResult) {
-      console.log('Using cached search result');
       setLawyers(cachedResult.data);
       setTotalCount(cachedResult.count);
       return;
@@ -62,8 +60,6 @@ export const useOptimizedSearch = (initialFilters: SearchFilters = {}) => {
 
     setIsLoading(true);
     try {
-      console.log('Performing optimized search with filters:', filters);
-      console.log('Using V2 table:', usingV2Table);
       
       const [searchResult, count] = await Promise.all([
         searchLawyers(filters),
@@ -80,7 +76,6 @@ export const useOptimizedSearch = (initialFilters: SearchFilters = {}) => {
       setLawyers(searchResult.data);
       setTotalCount(count);
       
-      console.log(`Found ${searchResult.data.length} lawyers out of ${count} total`);
       
     } catch (error) {
       console.error('Search error:', error);

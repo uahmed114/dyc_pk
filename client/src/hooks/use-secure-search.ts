@@ -93,7 +93,6 @@ export const useSecureSearch = (initialFilters: SearchFilters = {}) => {
     // Check secure cache
     const cachedResult = getCachedResult(cacheKey);
     if (cachedResult) {
-      console.log('Using validated cached search result');
       setLawyers(cachedResult.data);
       setTotalCount(cachedResult.count);
       return;
@@ -101,7 +100,6 @@ export const useSecureSearch = (initialFilters: SearchFilters = {}) => {
 
     setIsLoading(true);
     try {
-      console.log('Performing secure search with validated filters:', filters);
       
       const [searchResult, count] = await Promise.all([
         searchLawyers(filters),

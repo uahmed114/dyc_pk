@@ -39,7 +39,6 @@ export interface LawyersDirectoryService {
 export const lawyersDirectoryService: LawyersDirectoryService = {
   async searchLawyers(filters: LawyerSearchFilters): Promise<{ lawyers: DirectoryLawyer[], count: number }> {
     try {
-      console.log('🔍 Directory search with filters:', filters);
       
       const { data, error } = await supabase.rpc('search_lawyers_with_practice_areas', {
         search_term: filters.searchTerm || null,
@@ -55,7 +54,6 @@ export const lawyersDirectoryService: LawyersDirectoryService = {
         return { lawyers: [], count: 0 };
       }
 
-      console.log(`🔍 Found ${data?.length || 0} lawyers from database`);
       
       const lawyers = data?.map((row: any) => ({
         id: row.name_label || row.name || 'Unknown Lawyer', // Use name_label as ID to match profile lookup
@@ -93,7 +91,6 @@ export const lawyersDirectoryService: LawyersDirectoryService = {
 
   async getLawyerCount(filters: LawyerCountFilters): Promise<number> {
     try {
-      console.log('📊 Getting lawyer count with filters:', filters);
       
       // Get all matching lawyers (up to reasonable limit for counting)
       const { data, error } = await supabase.rpc('search_lawyers_with_practice_areas', {
@@ -111,7 +108,6 @@ export const lawyersDirectoryService: LawyersDirectoryService = {
       }
 
       const count = data?.length || 0;
-      console.log(`📊 Total lawyer count: ${count}`);
       
       return count;
       

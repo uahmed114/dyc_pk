@@ -44,7 +44,6 @@ const ContactUs = () => {
   });
 
   const onSubmit = (data: FormValues) => {
-    console.log('Form submitted:', data);
     
     // Here you would normally send the data to your backend
     // For now, we'll just show a success toast

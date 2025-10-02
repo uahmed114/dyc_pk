@@ -18,8 +18,6 @@ export const standardizedPracticeAreasService = {
   // Get practice area filters with lawyer counts
   getPracticeAreaFilters: async (): Promise<PracticeAreaFilter[]> => {
     try {
-      console.log('🏷️ [DEBUG] Starting getPracticeAreaFilters...');
-      console.log('🏷️ Fetching practice area counts from lawyers table...');
       
       // Get all lawyers data efficiently
       const { data: lawyersData, error } = await supabase.rpc('search_lawyers_with_practice_areas', {
@@ -31,7 +29,6 @@ export const standardizedPracticeAreasService = {
         return [];
       }
 
-      console.log(`🏷️ Found ${lawyersData?.length || 0} total lawyer records`);
 
       // Get active standardized practice areas
       const { data: practiceAreas, error: paError } = await supabase
@@ -87,12 +84,6 @@ export const standardizedPracticeAreasService = {
       const activeFilters = filters
         .filter(filter => filter.count > 0)
         .sort((a, b) => b.count - a.count);
-      
-      console.log(`🏷️ Returning ${activeFilters.length} practice areas with lawyers`);
-      console.log('🏷️ [DEBUG] Final active filters:', activeFilters.map(f => `${f.name}: ${f.count}`));
-      activeFilters.forEach(filter => 
-        console.log(`  - ${filter.name}: ${filter.count} lawyers`)
-      );
       
       return activeFilters;
 
@@ -212,7 +203,6 @@ export const standardizedPracticeAreasService = {
   // Search lawyers by practice area using the optimized database function
   searchLawyersByPracticeArea: async (practiceAreaSlugs: string[] = [], limit: number = 20, offset: number = 0): Promise<any[]> => {
     try {
-      console.log(`🔍 Searching lawyers by practice areas:`, practiceAreaSlugs);
       
       // Use the optimized RPC function for practice area filtering
       const { data, error } = await supabase
@@ -230,7 +220,6 @@ export const standardizedPracticeAreasService = {
         return [];
       }
 
-      console.log(`🔍 Found ${data?.length || 0} lawyers for practice areas: ${practiceAreaSlugs?.join(', ') || 'all'}`);
       return data || [];
 
     } catch (error) {

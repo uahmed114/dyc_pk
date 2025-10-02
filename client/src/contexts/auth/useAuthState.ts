@@ -28,7 +28,6 @@ export function useAuthState() {
       if (profileData) {
         setProfile(profileData);
         if (profileData.user_type) {
-          console.log('Setting user type to:', profileData.user_type);
           setUserType(profileData.user_type as UserType);
         }
       }
@@ -62,7 +61,6 @@ export function useAuthState() {
   useEffect(() => {
     const { data: { subscription } } = supabase.auth.onAuthStateChange(
       async (event, newSession) => {
-        console.log('Auth state changed:', event, newSession?.user);
         
         // Handle sign out events immediately
         if (event === 'SIGNED_OUT' || !newSession) {

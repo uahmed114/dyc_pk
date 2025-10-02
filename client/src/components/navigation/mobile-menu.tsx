@@ -33,8 +33,6 @@ const MobileMenu = ({
     user?.user_metadata?.name?.split(' ')[0] || 
     'User';
   
-  console.log('MobileMenu - User:', user);
-  console.log('MobileMenu - Profile:', profile);
 
   return (
     <div className="container md:hidden">

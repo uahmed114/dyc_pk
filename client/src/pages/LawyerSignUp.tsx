@@ -164,7 +164,6 @@ const LawyerSignUp = () => {
       });
 
       if (onboardingError) throw onboardingError;
-      console.log('Onboarding result:', onboardingResult);
 
       toast({
         title: "Registration Successful!",

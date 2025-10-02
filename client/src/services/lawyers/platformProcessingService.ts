@@ -24,7 +24,6 @@ export const processLawyerPlatforms = async (
   lawyer: LawyerWithPlatforms,
   existingExtractions: Set<string>
 ): Promise<ExtractionResult[]> => {
-  console.log(`👤 Processing lawyer: ${lawyer.id}`);
   
   // Define extraction requests with priority order
   const extractionRequests: BioExtractionRequest[] = [];
@@ -49,13 +48,11 @@ export const processLawyerPlatforms = async (
           source_type: platform.type
         });
       } else {
-        console.log(`⏭️ Skipping existing extraction: ${platform.type} for lawyer ${lawyer.id}`);
       }
     }
   });
 
   if (extractionRequests.length === 0) {
-    console.log(`✅ All platforms already processed for lawyer ${lawyer.id}`);
     return [{
       lawyer_id: lawyer.id,
       source_type: 'all',
@@ -66,14 +63,11 @@ export const processLawyerPlatforms = async (
     }];
   }
 
-  console.log(`📋 Processing ${extractionRequests.length} new platforms for lawyer ${lawyer.id}`);
 
   // Process platforms concurrently for this lawyer
   const platformPromises = extractionRequests.map(async (request) => {
-    console.log(`🔍 Extracting from ${request.source_type} for lawyer ${lawyer.id}`);
     try {
       const result = await extractLawyerBioData(request);
-      console.log(`✅ Successfully extracted from ${request.source_type} for lawyer ${lawyer.id}`);
       
       return {
         lawyer_id: lawyer.id,

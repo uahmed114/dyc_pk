@@ -55,7 +55,6 @@ export function useSubscription() {
     isCheckingRef.current = true;
 
     try {
-      console.log('Checking subscription status for user:', user.email);
       
       // Get a fresh session to ensure token is valid
       const { data: sessionData, error: sessionError } = await supabase.auth.getSession();
@@ -82,7 +81,6 @@ export function useSubscription() {
         loading: false,
       };
 
-      console.log('Subscription status for', user.email, ':', status);
       
       // Cache the result
       subscriptionCache.set(cacheKey, {
@@ -131,7 +129,6 @@ export function useSubscription() {
     }
 
     try {
-      console.log('Creating checkout session...');
       
       // Get a fresh session
       const { data: sessionData, error: sessionError } = await supabase.auth.getSession();
@@ -147,7 +144,6 @@ export function useSubscription() {
 
       if (error) throw error;
 
-      console.log('Checkout session created:', data);
       if (data?.url) {
         window.open(data.url, '_blank');
         toast({
@@ -177,7 +173,6 @@ export function useSubscription() {
     }
 
     try {
-      console.log('Opening customer portal...');
       
       // Get a fresh session
       const { data: sessionData, error: sessionError } = await supabase.auth.getSession();
@@ -193,7 +188,6 @@ export function useSubscription() {
 
       if (error) throw error;
 
-      console.log('Customer portal session created:', data);
       if (data?.url) {
         window.open(data.url, '_blank');
         toast({

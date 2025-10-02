@@ -157,7 +157,6 @@ export const locationParser = {
       .replace(/\s+/g, ' ') // Replace multiple spaces with single space
       .trim();
 
-    console.log('🗺️ Location parsing result:', {
       original: locationTerm,
       foundStates,
       remainingLocation

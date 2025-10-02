@@ -29,7 +29,6 @@ export const PhotoExtractionAdmin = () => {
 
     setIsSingleExtracting(true);
     try {
-      console.log('🔄 Starting single photo extraction for:', singleLawyerId, singleSourceUrl);
       
       const result = await extractPhotoForLawyerV2(
         singleLawyerId, 
@@ -37,7 +36,6 @@ export const PhotoExtractionAdmin = () => {
         'justia'
       );
 
-      console.log('📸 Single extraction result:', result);
       setResults([result]);
 
       if (result.success) {
@@ -67,11 +65,9 @@ export const PhotoExtractionAdmin = () => {
   const handleBatchExtraction = async () => {
     setIsBatchExtracting(true);
     try {
-      console.log('🔄 Starting batch photo extraction...');
       
       const result = await triggerBatchPhotoExtraction();
       
-      console.log('📸 Batch extraction result:', result);
       setResults(result);
 
       if (result.success) {

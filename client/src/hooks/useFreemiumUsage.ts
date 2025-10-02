@@ -17,13 +17,11 @@ export function useFreemiumUsage() {
   const [loading, setLoading] = useState(true);
 
   const checkUsage = useCallback(async () => {
-    console.log('🔄 Checking usage... User:', user ? 'authenticated' : 'anonymous');
     setLoading(true);
     
     try {
       if (!user) {
         // Handle anonymous user
-        console.log('👤 Processing anonymous user');
         const anonymousUsage = anonymousUsageService.getUsage();
         
         const newUsage = {
@@ -37,7 +35,6 @@ export function useFreemiumUsage() {
           isAnonymous: true,
         };
         
-        console.log('📋 Anonymous usage state:', newUsage);
         setUsage(newUsage);
         return;
       }
@@ -57,7 +54,6 @@ export function useFreemiumUsage() {
         isAnonymous: false,
       };
 
-      console.log('📋 Authenticated usage state:', newUsage);
       setUsage(newUsage);
     } catch (error) {
       console.error('❌ Error in checkUsage:', error);
@@ -79,22 +75,18 @@ export function useFreemiumUsage() {
 
   const trackLawyerView = useCallback(async () => {
     if (!usage) {
-      console.log('❌ No usage data available');
       return false;
     }
 
-    console.log('👁️ Tracking lawyer view... Current usage:', usage.lawyerViewsUsed, '/', usage.lawyerViewsLimit);
     
     if (!user) {
       // Handle anonymous user
       if (!anonymousUsageService.canViewLawyer()) {
-        console.log('🚫 Anonymous user limit already reached');
         return false;
       }
 
       const success = anonymousUsageService.trackLawyerView();
       if (success) {
-        console.log('✅ Anonymous lawyer view tracked successfully');
         // Update local state immediately
         const updatedUsage = anonymousUsageService.getUsage();
         setUsage(prev => prev ? {
@@ -102,19 +94,16 @@ export function useFreemiumUsage() {
           lawyerViewsUsed: updatedUsage.lawyer_views_used,
           canViewLawyer: updatedUsage.lawyer_views_used < ANONYMOUS_LAWYER_LIMIT,
         } : null);
-        console.log('📊 Updated anonymous usage state:', {
           lawyerViewsUsed: updatedUsage.lawyer_views_used,
           canViewLawyer: updatedUsage.lawyer_views_used < ANONYMOUS_LAWYER_LIMIT
         });
       } else {
-        console.log('❌ Failed to track anonymous lawyer view');
       }
       return success;
     }
 
     // Handle authenticated user
     if (usage.lawyerViewsUsed >= usage.lawyerViewsLimit) {
-      console.log('🚫 Authenticated user limit already reached');
       return false;
     }
 
@@ -124,7 +113,6 @@ export function useFreemiumUsage() {
     });
 
     if (success) {
-      console.log('✅ Authenticated lawyer view tracked successfully');
       // Update local state immediately
       const newViewsUsed = usage.lawyerViewsUsed + 1;
       setUsage(prev => prev ? {
@@ -132,12 +120,10 @@ export function useFreemiumUsage() {
         lawyerViewsUsed: newViewsUsed,
         canViewLawyer: newViewsUsed < prev.lawyerViewsLimit,
       } : null);
-      console.log('📊 Updated authenticated usage state:', {
         lawyerViewsUsed: newViewsUsed,
         canViewLawyer: newViewsUsed < usage.lawyerViewsLimit
       });
     } else {
-      console.log('❌ Failed to track authenticated lawyer view');
     }
 
     return success;
@@ -145,22 +131,18 @@ export function useFreemiumUsage() {
 
   const trackSearch = useCallback(async () => {
     if (!usage) {
-      console.log('❌ No usage data available');
       return false;
     }
 
-    console.log('🔍 Tracking search... Current usage:', usage.searchesUsed, '/', usage.searchesLimit);
     
     if (!user) {
       // Handle anonymous user
       if (!anonymousUsageService.canSearch()) {
-        console.log('🚫 Anonymous user search limit already reached');
         return false;
       }
 
       const success = anonymousUsageService.trackSearch();
       if (success) {
-        console.log('✅ Anonymous search tracked successfully');
         // Update local state immediately
         const updatedUsage = anonymousUsageService.getUsage();
         setUsage(prev => prev ? {
@@ -168,19 +150,16 @@ export function useFreemiumUsage() {
           searchesUsed: updatedUsage.searches_used,
           canSearch: updatedUsage.searches_used < ANONYMOUS_SEARCH_LIMIT,
         } : null);
-        console.log('📊 Updated anonymous search state:', {
           searchesUsed: updatedUsage.searches_used,
           canSearch: updatedUsage.searches_used < ANONYMOUS_SEARCH_LIMIT
         });
       } else {
-        console.log('❌ Failed to track anonymous search');
       }
       return success;
     }
 
     // Handle authenticated user
     if (usage.searchesUsed >= usage.searchesLimit) {
-      console.log('🚫 Authenticated user search limit already reached');
       return false;
     }
 
@@ -190,7 +169,6 @@ export function useFreemiumUsage() {
     });
 
     if (success) {
-      console.log('✅ Authenticated search tracked successfully');
       // Update local state immediately
       const newSearchesUsed = usage.searchesUsed + 1;
       setUsage(prev => prev ? {
@@ -198,12 +176,10 @@ export function useFreemiumUsage() {
         searchesUsed: newSearchesUsed,
         canSearch: newSearchesUsed < prev.searchesLimit,
       } : null);
-      console.log('📊 Updated authenticated search state:', {
         searchesUsed: newSearchesUsed,
         canSearch: newSearchesUsed < usage.searchesLimit
       });
     } else {
-      console.log('❌ Failed to track authenticated search');
     }
 
     return success;

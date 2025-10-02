@@ -11,7 +11,6 @@ export const authSignUpService = {
    * Sign up with email and password - automatically signs in user after registration
    */
   signUp: async (email: string, password: string, firstName: string, lastName: string, userType: UserType) => {
-    console.log('🔍 authSignUpService.signUp starting with data:', {
       email,
       firstName,
       lastName,
@@ -51,7 +50,6 @@ export const authSignUpService = {
         throw new Error('Invalid user type');
       }
 
-      console.log('🔍 authSignUpService: Calling Supabase auth.signUp with options:', {
         email: email.trim().toLowerCase(),
         passwordLength: password?.length,
         userData: {
@@ -75,7 +73,6 @@ export const authSignUpService = {
         },
       });
 
-      console.log('🔍 authSignUpService: Supabase auth.signUp result - error:', error);
 
       if (error) {
         // Sanitize error messages
@@ -99,11 +96,9 @@ export const authSignUpService = {
 
       // Check if user was created successfully
       if (data?.user) {
-        console.log('🔍 authSignUpService: User created successfully:', data.user.id);
         
         // If there's no session, the user needs to sign in manually
         if (!data.session) {
-          console.log('🔍 authSignUpService: No session created, user needs to sign in manually');
           toast({
             title: "Account created successfully",
             description: "Please sign in with your new account.",
@@ -111,17 +106,14 @@ export const authSignUpService = {
           return;
         }
         
-        console.log('🔍 authSignUpService: User signed in automatically');
       }
 
-      console.log('🔍 authSignUpService: Sign up successful, showing toast');
       
       toast({
         title: "Account created",
         description: "You have been signed in successfully!",
       });
     } catch (error) {
-      console.error('🔍 authSignUpService: Exception caught:', {
         error,
         message: error instanceof Error ? error.message : 'Unknown error',
         stack: error instanceof Error ? error.stack : undefined

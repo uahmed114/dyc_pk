@@ -21,11 +21,9 @@ export const useNearbyLawyers = () => {
 
   const fetchNearbyLawyers = async (coords: Coordinates) => {
     try {
-      console.log('🏠 Homepage: Fetching lawyers from lawyers table...');
       // Use lawyers table directly for homepage display
       const { data: lawyersData } = await searchLawyersTable({ limit: 6 });
       
-      console.log('🏠 Homepage: Received lawyers:', lawyersData.length);
       setLawyers(lawyersData);
     } catch (error) {
       console.error('Error fetching lawyers:', error);

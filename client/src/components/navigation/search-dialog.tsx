@@ -19,8 +19,6 @@ const SearchDialog = ({
   setSearchQuery,
   handleSearch
 }: SearchDialogProps) => {
-  console.log('SearchDialog rendered with searchQuery:', searchQuery);
-  
   return (
     <CommandDialog open={open} onOpenChange={setOpen}>
       <form onSubmit={handleSearch}>

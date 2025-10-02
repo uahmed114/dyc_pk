@@ -31,9 +31,7 @@ export const useDirectorySearch = (initialSearchTerm?: string, initialLocationTe
   useEffect(() => {
     const loadPracticeAreas = async () => {
       try {
-        console.log('🏠 [DEBUG] Loading practice areas...');
         const areas = await standardizedPracticeAreasService.getPracticeAreaFilters();
-        console.log('🏠 [DEBUG] Loaded practice areas:', areas.length, areas);
         setPracticeAreas(areas);
       } catch (error) {
         console.error('Error loading practice areas:', error);
@@ -59,11 +57,6 @@ export const useDirectorySearch = (initialSearchTerm?: string, initialLocationTe
     setIsLoading(true);
     try {
       const practiceAreaSlugs = convertIdsToSlugs(filters.practiceAreaIds);
-      
-      console.log('🔍 Unified search with filters:', {
-        ...filters,
-        practiceAreaSlugs
-      });
 
       const results = await unifiedSearchService.searchAllLawyers(
         filters.searchTerm,
@@ -82,7 +75,6 @@ export const useDirectorySearch = (initialSearchTerm?: string, initialLocationTe
       
       // Note: We don't have exact count from unified search, so we estimate
       setTotalCount(results.length >= (filters.limit || 20) ? results.length + 20 : results.length);
-      console.log(`✅ Unified search completed: ${transformedLawyers.length} lawyers found (${results.filter(r => r.source_table === 'profiles').length} from profiles, ${results.filter(r => r.source_table === 'lawyers').length} from directory)`);
     } catch (error) {
       console.error('❌ Unified search error:', error);
       setLawyers([]);

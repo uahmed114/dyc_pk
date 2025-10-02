@@ -78,19 +78,11 @@ export const SecureEmailSignUpForm = () => {
     setIsLoading(true);
     
     try {
-      console.log('Starting signup process with data:', {
-        email: formData.email,
-        firstName: formData.firstName,
-        lastName: formData.lastName,
-        userType: 'client'
-      });
-      
       logSecurityEvent('signup_attempt_started', undefined, { email: formData.email });
       
       // Fix: Pass all 5 required arguments to signUp
       await signUp(formData.email, formData.password, formData.firstName, formData.lastName, 'client');
       
-      console.log('Signup completed successfully');
       logSecurityEvent('signup_completed', undefined, { email: formData.email });
       
       // Redirect to main page after successful signup

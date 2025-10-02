@@ -15,26 +15,17 @@ const LawyerDashboard = () => {
   const navigate = useNavigate();
   const { toast } = useToast();
 
-  console.log('LawyerDashboard - Current user:', user);
-  console.log('LawyerDashboard - Current profile:', profile);
-  console.log('LawyerDashboard - Current userType:', userType);
-  console.log('LawyerDashboard - isLawyer():', isLawyer());
-  console.log('LawyerDashboard - Loading state:', loading);
-
   // Redirect if not logged in or not a lawyer
   useEffect(() => {
     if (!loading) {
       if (!user) {
-        console.log('Not logged in, redirecting to lawyer-signin');
         navigate('/lawyer-signin');
         return;
       }
       
       // Small delay to ensure userType has been loaded
       const checkLawyerStatus = setTimeout(() => {
-        console.log('Checking lawyer status with userType:', userType);
         if (!isLawyer()) {
-          console.log('Not a lawyer, redirecting to home');
           toast({
             title: "Access Restricted",
             description: "This area is only accessible to lawyer accounts. Your current type is: " + (userType || "unknown"),

@@ -78,13 +78,11 @@ export const AdUnit: React.FC<AdUnitProps> = ({ adType, position, page, classNam
   const trackImpression = async () => {
     if (!adData) return;
     // Analytics tracking disabled until ad_analytics table is created
-    console.log('Ad impression tracked:', adData.id);
   };
 
   const trackClick = async () => {
     if (!adData) return;
     // Analytics tracking disabled until ad_analytics table is created
-    console.log('Ad click tracked:', adData.id);
   };
 
   if (loading || !adData) {

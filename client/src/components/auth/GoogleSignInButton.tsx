@@ -33,27 +33,17 @@ const GoogleSignInButton = ({
       const checkout = searchParams.get('checkout');
       const redirect = searchParams.get('redirect');
       
-      console.log('Google sign-in initiated:', { 
-        checkout, 
-        redirect,
-        currentPath: location.pathname,
-        searchParams: location.search
-      });
-      
       let redirectUrl: string;
       
       if (checkout === 'true') {
         // For checkout flow, redirect to plans page with checkout parameter
         redirectUrl = `${window.location.origin}/plans?checkout=true&google_auth=true`;
-        console.log('Checkout flow - redirecting to:', redirectUrl);
       } else if (redirect) {
         // If there's a specific redirect parameter
         redirectUrl = `${window.location.origin}/${redirect}`;
-        console.log('Custom redirect - redirecting to:', redirectUrl);
       } else {
         // Default redirect to home
         redirectUrl = `${window.location.origin}/`;
-        console.log('Default redirect - redirecting to:', redirectUrl);
       }
       
       await signInWithGoogle(redirectUrl, userType);

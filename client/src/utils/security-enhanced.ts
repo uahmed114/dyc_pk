@@ -185,13 +185,6 @@ export async function logSecurityEvent(
       });
     }
     
-    // Also log to console for development
-    console.log(`🔒 Security Event: ${eventType}`, {
-      userId,
-      details: sanitizedDetails,
-      timestamp: new Date().toISOString(),
-    });
-    
   } catch (error) {
     console.error('Failed to log security event:', error);
   }

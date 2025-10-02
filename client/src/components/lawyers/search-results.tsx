@@ -76,7 +76,6 @@ export const SearchResults = ({
           <div className="space-y-3">
              {lawyers.map(lawyer => {
                const profileUrl = `/lawyers/${encodeURIComponent(lawyer.id)}`;
-               console.log('🔗 Generated profile URL for', lawyer.name, ':', profileUrl);
                return (
                  <ErrorBoundary key={lawyer.id}>
                    <LawyerCard 

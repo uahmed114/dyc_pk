@@ -68,8 +68,6 @@ export const authSignInService = {
         redirectUrl = `${baseUrl}/${redirectTo}`;
       }
 
-      console.log('Google OAuth redirect URL:', redirectUrl);
-      console.log('User type for Google OAuth:', userType);
 
       const { error } = await supabase.auth.signInWithOAuth({
         provider: 'google',

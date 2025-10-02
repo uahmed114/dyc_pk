@@ -214,7 +214,6 @@ export const practiceAreaFilterService = {
       terms.push('workers compensation', 'workers comp', 'workplace injury', 'work injury', 'worklocation');
     }
     
-    console.log(`Search terms for "${standardTerm}":`, terms);
     return terms;
   },
 

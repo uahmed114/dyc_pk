@@ -18,12 +18,10 @@ export const geocodeAddress = async (address: string): Promise<{ lat: number, ln
   // Check cache first
   const cacheKey = address.trim().toLowerCase();
   if (geocodeCache[cacheKey]) {
-    console.log('Using cached geocoding result for:', address);
     return geocodeCache[cacheKey];
   }
   
   try {
-    console.log('Geocoding address:', address);
     
     // Add a user-agent as requested by Nominatim's usage policy
     const encodedAddress = encodeURIComponent(address);
@@ -43,7 +41,6 @@ export const geocodeAddress = async (address: string): Promise<{ lat: number, ln
     }
     
     const data = await response.json();
-    console.log('Geocoding response:', data);
     
     if (data && data.length > 0) {
       const result = {

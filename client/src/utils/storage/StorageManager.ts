@@ -5,13 +5,11 @@ export class StorageManager {
   setItem(key: string, value: string): boolean {
     try {
       localStorage.setItem(key, value);
-      console.log('✓ Successfully saved to localStorage:', key);
       return true;
     } catch (error) {
       console.warn('localStorage failed, trying sessionStorage:', error);
       try {
         sessionStorage.setItem(key, value);
-        console.log('✓ Successfully saved to sessionStorage:', key);
         return true;
       } catch (sessionError) {
         console.warn('sessionStorage failed, using in-memory storage:', sessionError);
@@ -25,7 +23,6 @@ export class StorageManager {
     try {
       const value = localStorage.getItem(key);
       if (value !== null) {
-        console.log('✓ Retrieved from localStorage:', key);
         return value;
       }
     } catch (error) {
@@ -35,7 +32,6 @@ export class StorageManager {
     try {
       const value = sessionStorage.getItem(key);
       if (value !== null) {
-        console.log('✓ Retrieved from sessionStorage:', key);
         return value;
       }
     } catch (error) {
@@ -44,7 +40,6 @@ export class StorageManager {
 
     const value = this.inMemoryStore[key];
     if (value !== undefined) {
-      console.log('✓ Retrieved from in-memory storage:', key);
       return value;
     }
 

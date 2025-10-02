@@ -35,7 +35,6 @@ export function extractNameFromMetadata(user: User | null) {
   if (!user?.user_metadata) return { firstName: null, lastName: null };
   
   const metadata = user.user_metadata;
-  console.log('Extracting name from metadata:', metadata);
   
   // Try to get direct first and last name fields
   let firstName = metadata.first_name || metadata.given_name;
@@ -55,7 +54,6 @@ export function extractNameFromMetadata(user: User | null) {
     }
   }
   
-  console.log('Extracted name:', firstName, lastName);
   return { firstName, lastName };
 }
 

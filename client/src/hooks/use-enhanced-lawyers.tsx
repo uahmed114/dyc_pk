@@ -33,14 +33,12 @@ export const useEnhancedLawyers = () => {
   const [error, setError] = useState<string | null>(null);
 
   const performSearch = useCallback(async (resetOffset = true) => {
-    console.log('🔍 Starting search with terms:', { searchTerm, locationTerm, resetOffset });
     setIsLoading(true);
     setError(null);
     
     try {
       const currentOffset = resetOffset ? 0 : offset;
       
-      console.log('📡 Calling searchLawyersTable with params:', {
         searchTerm: searchTerm || undefined,
         locationTerm: locationTerm || undefined,
         limit: 20,
@@ -54,14 +52,12 @@ export const useEnhancedLawyers = () => {
         offset: currentOffset
       });
 
-      console.log('📋 Search results received:', { 
         resultsCount: searchResults?.length || 0, 
         totalCount: count,
         firstResult: searchResults?.[0]?.name 
       });
 
       if (!searchResults) {
-        console.log('⚠️ No search results returned');
         setLawyers([]);
         setTotalCount(0);
         setHasMore(false);
@@ -79,7 +75,6 @@ export const useEnhancedLawyers = () => {
       setHasMore(searchResults.length === 20);
       setTotalCount(count || 0);
       
-      console.log('✅ Search completed successfully:', {
         lawyersCount: searchResults.length,
         totalCount: count
       });
@@ -97,7 +92,6 @@ export const useEnhancedLawyers = () => {
 
   const loadMore = useCallback(() => {
     if (!isLoading && hasMore) {
-      console.log('📄 Loading more results...');
       performSearch(false);
     }
   }, [isLoading, hasMore, performSearch]);
@@ -140,7 +134,6 @@ export const useEnhancedLawyers = () => {
 
   // Initial search on mount
   useEffect(() => {
-    console.log('🚀 Component mounted, performing initial search');
     performSearch(true);
   }, []);
 
@@ -148,7 +141,6 @@ export const useEnhancedLawyers = () => {
   useEffect(() => {
     const timer = setTimeout(() => {
       if (searchTerm || locationTerm) {
-        console.log('🔄 Search terms changed, performing new search');
         performSearch(true);
       }
     }, 300);

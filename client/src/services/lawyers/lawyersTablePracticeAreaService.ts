@@ -36,7 +36,6 @@ export const extractAndConnectLawyersPracticeAreas = async (): Promise<Extractio
     const { data: roleData, error: roleError } = await supabase
       .rpc('get_current_user_role');
     
-    console.log('Current user role:', roleData, 'Error:', roleError);
     
     if (roleError || roleData !== 'admin') {
       result.errors.push(`Admin privileges required. Current role: ${roleData}`);
@@ -58,7 +57,6 @@ export const extractAndConnectLawyersPracticeAreas = async (): Promise<Extractio
       return result;
     }
 
-    console.log(`Processing ${lawyers.length} lawyers for practice area extraction`);
 
     // Fetch existing practice areas for mapping
     const { data: existingPracticeAreas, error: practiceAreasError } = await supabase
@@ -177,11 +175,9 @@ export const extractAndConnectLawyersPracticeAreas = async (): Promise<Extractio
       .filter(Boolean);
 
     // Insert connections in batches
-    console.log(`Attempting to insert ${finalConnections.length} connections`);
     const batchSize = 100;
     for (let i = 0; i < finalConnections.length; i += batchSize) {
       const batch = finalConnections.slice(i, i + batchSize);
-      console.log(`Inserting batch ${i / batchSize + 1} with ${batch.length} connections`);
       
       const { data, error: insertError } = await supabase
         .from('lawyers_practice_areas')
@@ -192,12 +188,10 @@ export const extractAndConnectLawyersPracticeAreas = async (): Promise<Extractio
         console.error(`Batch insert error:`, insertError);
         result.errors.push(`Error inserting batch ${i / batchSize + 1}: ${insertError.message}`);
       } else {
-        console.log(`Successfully inserted ${data?.length || 0} connections`);
         result.connected += data?.length || 0;
       }
     }
 
-    console.log(`Extraction complete: ${result.processed} lawyers processed, ${result.connected} connections created, ${result.practice_areas_created} new practice areas`);
     
     return result;
 

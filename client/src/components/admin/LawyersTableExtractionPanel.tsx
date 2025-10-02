@@ -28,7 +28,6 @@ export const LawyersTableExtractionPanel = () => {
     try {
       // Check admin status first
       const { data: roleData } = await supabase.rpc('get_current_user_role');
-      console.log('User role before extraction:', roleData);
       
       if (roleData !== 'admin') {
         toast({

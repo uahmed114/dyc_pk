@@ -25,9 +25,6 @@ const UserMenu = ({ handleSignOut }: UserMenuProps) => {
     : user?.email ? user.email.substring(0, 2).toUpperCase() : 'U';
 
   // Debug information
-  console.log('UserMenu - User:', user);
-  console.log('UserMenu - Profile:', profile);
-  console.log('UserMenu - User Metadata:', user?.user_metadata);
 
   // Get first name for display
   const firstName = profile?.first_name || 

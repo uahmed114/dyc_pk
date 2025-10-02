@@ -33,7 +33,6 @@ const isPlaceholderImage = (url: string): boolean => {
   const isPlaceholder = PLACEHOLDER_PATTERNS.some(pattern => lowerUrl.includes(pattern));
   
   if (isPlaceholder) {
-    console.log('🚫 SafeAvatar: Filtering out placeholder image:', url);
   }
   
   return isPlaceholder;
@@ -41,12 +40,9 @@ const isPlaceholderImage = (url: string): boolean => {
 
 const isImageAccessible = async (url: string): Promise<boolean> => {
   try {
-    console.log('🔍 SafeAvatar: Testing image accessibility:', url);
     const response = await fetch(url, { method: 'HEAD', mode: 'no-cors' });
-    console.log('✅ SafeAvatar: Image accessible:', url);
     return true;
   } catch (error) {
-    console.log('❌ SafeAvatar: Image not accessible:', url, error);
     return false;
   }
 };
@@ -63,18 +59,15 @@ export const SafeAvatar = ({
   const [photoLoading, setPhotoLoading] = useState(false);
   const [imageLoaded, setImageLoaded] = useState(false);
 
-  console.log('🖼️ SafeAvatar: Rendering for lawyer:', lawyerId, 'with src:', src);
 
   const handleImageError = useCallback((e: any) => {
     const imageUrl = src || extractedPhotoUrl;
-    console.log('❌ SafeAvatar: Image failed to load:', imageUrl, e);
     setImageError(true);
     setImageLoaded(false);
   }, [src, extractedPhotoUrl]);
 
   const handleImageLoad = useCallback((e: any) => {
     const imageUrl = src || extractedPhotoUrl;
-    console.log('✅ SafeAvatar: Image loaded successfully:', imageUrl);
     setImageLoaded(true);
     setImageError(false);
   }, [src, extractedPhotoUrl]);
@@ -84,30 +77,24 @@ export const SafeAvatar = ({
     const fetchPhoto = async () => {
       // Only fetch if we have a lawyerId and no src provided
       if (!lawyerId || src) {
-        console.log('🔄 SafeAvatar: Skipping photo fetch - lawyerId:', lawyerId, 'src:', src);
         return;
       }
 
       setPhotoLoading(true);
-      console.log('📸 SafeAvatar: Starting photo fetch for lawyer:', lawyerId);
       
       try {
         const photoUrl = await fetchLawyerPhoto(lawyerId);
-        console.log('📸 SafeAvatar: Photo fetch result for lawyer', lawyerId, ':', photoUrl);
         
         if (photoUrl && !isPlaceholderImage(photoUrl)) {
-          console.log('✅ SafeAvatar: Setting valid photo URL:', photoUrl);
           
           // Test if the image is accessible before setting it
           const accessible = await isImageAccessible(photoUrl);
           if (accessible) {
             setExtractedPhotoUrl(photoUrl);
           } else {
-            console.log('❌ SafeAvatar: Image not accessible, not setting:', photoUrl);
             setExtractedPhotoUrl(null);
           }
         } else {
-          console.log('🚫 SafeAvatar: Invalid or placeholder photo, not setting:', photoUrl);
           setExtractedPhotoUrl(null);
         }
       } catch (error) {
@@ -127,12 +114,10 @@ export const SafeAvatar = ({
   // Only load image if we have a valid URL and it's not a placeholder
   const shouldLoadImage = imageUrl && !imageError && !isPlaceholderImage(imageUrl);
 
-  console.log('🎯 SafeAvatar: Final render state - imageUrl:', imageUrl, 'shouldLoadImage:', shouldLoadImage, 'imageLoaded:', imageLoaded, 'photoLoading:', photoLoading);
 
   // Reset states when imageUrl changes
   useEffect(() => {
     if (imageUrl) {
-      console.log('🔄 SafeAvatar: Resetting states for new image URL:', imageUrl);
       setImageError(false);
       setImageLoaded(false);
     }

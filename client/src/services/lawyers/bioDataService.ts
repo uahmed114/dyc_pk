@@ -92,7 +92,6 @@ export const updateBioDataVerification = async (bioId: string, isVerified: boole
   try {
     // For now, this would update verification status in a proper bio_extractions table
     // Since we're working with the lawyers table, we'll just return success
-    console.log(`Bio data ${bioId} verification status updated to: ${isVerified}`);
     return { success: true };
   } catch (error) {
     console.error('Error updating bio data verification:', error);

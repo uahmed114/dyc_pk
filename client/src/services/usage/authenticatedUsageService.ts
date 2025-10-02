@@ -8,7 +8,6 @@ import {
 
 export class AuthenticatedUsageService {
   async getUsage(userId: string): Promise<UsageRecord> {
-    console.log('🔐 Processing authenticated user');
     const currentMonth = new Date().toISOString().slice(0, 7);
     
     const { data, error } = await supabase
@@ -35,10 +34,8 @@ export class AuthenticatedUsageService {
   }
 
   async trackLawyerView(userId: string, currentUsage: UsageRecord): Promise<boolean> {
-    console.log('👁️ Tracking authenticated lawyer view...');
     
     if (currentUsage.lawyer_views_used >= AUTHENTICATED_LAWYER_LIMIT) {
-      console.log('🚫 Authenticated user limit reached');
       return false;
     }
 
@@ -61,7 +58,6 @@ export class AuthenticatedUsageService {
         return false;
       }
 
-      console.log('✅ Authenticated view tracked');
       return true;
     } catch (error) {
       console.error('❌ Error in trackLawyerView:', error);
@@ -70,10 +66,8 @@ export class AuthenticatedUsageService {
   }
 
   async trackSearch(userId: string, currentUsage: UsageRecord): Promise<boolean> {
-    console.log('🔍 Tracking authenticated search...');
     
     if (currentUsage.searches_used >= AUTHENTICATED_SEARCH_LIMIT) {
-      console.log('🚫 Authenticated user search limit reached');
       return false;
     }
 
@@ -96,7 +90,6 @@ export class AuthenticatedUsageService {
         return false;
       }
 
-      console.log('✅ Authenticated search tracked');
       return true;
     } catch (error) {
       console.error('❌ Error in trackSearch:', error);

@@ -52,7 +52,6 @@ const LeafletMap: React.FC<LeafletMapProps> = ({
   // Log props for debugging if debug flag is set
   useEffect(() => {
     if (debug) {
-      console.log("LeafletMap props:", { lng, lat, address, fallbackAddress, markerLabel });
     }
   }, [debug, lng, lat, address, fallbackAddress, markerLabel]);
 

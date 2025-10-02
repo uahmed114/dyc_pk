@@ -16,10 +16,8 @@ const TopRatedLawyersSection = () => {
   useEffect(() => {
     const initializeLocation = async () => {
       try {
-        console.log('Initializing location for lawyers section...');
         const coords = await getLocation();
         await fetchNearbyLawyers(coords);
-        console.log('Lawyers section initialized successfully');
       } catch (error) {
         console.error('Error initializing lawyers section:', error);
       }

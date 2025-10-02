@@ -44,8 +44,6 @@ export const LawyerCard = ({ lawyer, isSponsored = false, linkTo }: LawyerCardPr
     .slice(0, 2)
     .toUpperCase();
   
-  console.log(`LawyerCard: Rendering card for lawyer ${lawyer.name} (ID: ${lawyer.id})`);
-  console.log(`LawyerCard: Avatar URL: ${lawyer.avatarUrl}`);
 
   const handleCallClick = () => {
     setContactType('phone');

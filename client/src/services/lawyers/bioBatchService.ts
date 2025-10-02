@@ -11,16 +11,13 @@ export const batchExtractBioData = async (lawyers: Array<{
   facebook?: string;
   twitter?: string;
 }>) => {
-  console.log('🚀 batchExtractBioData called with', lawyers.length, 'lawyers');
   const results = [];
   const batchSize = 3; // Reduced batch size for multi-platform processing
 
   for (let i = 0; i < lawyers.length; i += batchSize) {
     const batch = lawyers.slice(i, i + batchSize);
-    console.log(`📦 Processing batch ${Math.floor(i/batchSize) + 1}, lawyers ${i+1}-${Math.min(i+batchSize, lawyers.length)}`);
     
     const batchPromises = batch.map(async (lawyer) => {
-      console.log('⚖️ Processing lawyer:', lawyer.id);
       const extractionRequests: BioExtractionRequest[] = [];
       
       // Enhanced platform prioritization
@@ -43,12 +40,10 @@ export const batchExtractBioData = async (lawyers: Array<{
         }
       });
 
-      console.log(`📋 Found ${extractionRequests.length} sources for lawyer ${lawyer.id}`);
 
       // Process each source for this lawyer
       const lawyerResults = [];
       for (const request of extractionRequests) {
-        console.log(`🔍 Extracting from ${request.source_type} for lawyer ${lawyer.id}`);
         try {
           const result = await extractLawyerBioData(request);
           lawyerResults.push({
@@ -58,7 +53,6 @@ export const batchExtractBioData = async (lawyers: Array<{
             data: result.extracted_data || null,
             error: null
           });
-          console.log(`✅ Successfully extracted from ${request.source_type} for lawyer ${lawyer.id}`);
           
           // Rate limiting between requests
           await new Promise(resolve => setTimeout(resolve, 300));
@@ -96,11 +90,9 @@ export const batchExtractBioData = async (lawyers: Array<{
 
     // Longer delay between batches for multi-platform processing
     if (i + batchSize < lawyers.length) {
-      console.log('⏳ Waiting 2 seconds before next batch...');
       await new Promise(resolve => setTimeout(resolve, 2000));
     }
   }
 
-  console.log('🏁 Multi-platform batch extraction completed. Total results:', results.length);
   return results;
 };

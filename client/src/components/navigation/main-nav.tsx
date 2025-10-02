@@ -22,25 +22,17 @@ const MainNav = () => {
   const { toast } = useToast();
   const { t } = useTranslation();
 
-  // Check admin status with enhanced debugging
+  // Check admin status
   React.useEffect(() => {
     const checkAdminStatus = async () => {
       if (user) {
-        console.log('🔍 MainNav: Starting admin check for user:', user.email);
-        console.log('🔍 MainNav: User ID:', user.id);
-        console.log('🔍 MainNav: isAdmin function exists:', typeof isAdmin === 'function');
-        
         try {
           const adminStatus = await isAdmin();
-          console.log('🔍 MainNav: Admin status result:', adminStatus);
-          console.log('🔍 MainNav: Setting isAdminUser to:', adminStatus);
           setIsAdminUser(adminStatus);
         } catch (error) {
-          console.error('🔍 MainNav: Error checking admin status:', error);
           setIsAdminUser(false);
         }
       } else {
-        console.log('🔍 MainNav: No user found, setting admin to false');
         setIsAdminUser(false);
       }
     };
@@ -50,18 +42,12 @@ const MainNav = () => {
     }
   }, [user, isAdmin]);
 
-  // Log when isAdminUser changes
-  React.useEffect(() => {
-    console.log('🔍 MainNav: isAdminUser state changed to:', isAdminUser);
-  }, [isAdminUser]);
-
   const toggleMenu = () => {
     setIsMenuOpen(!isMenuOpen);
   };
 
   const handleSearch = (e: React.FormEvent) => {
     e.preventDefault();
-    console.log('MainNav handleSearch called with:', searchQuery);
     if (searchQuery.trim()) {
       navigate(`/search?q=${encodeURIComponent(searchQuery.trim())}`);
       setSearchOpen(false);
@@ -69,33 +55,26 @@ const MainNav = () => {
   };
 
   const handleSignOut = async () => {
-    console.log('🔍 MainNav: Sign out initiated');
     try {
       await signOut();
-      console.log('🔍 MainNav: Sign out completed, navigating to home');
       navigate('/');
       toast({
         title: "Signed out successfully",
         description: "You have been signed out of your account.",
       });
     } catch (error) {
-      console.error('🔍 MainNav: Error during sign out:', error);
       // Still navigate to home since local state is cleared
       navigate('/');
       toast({
         title: "Signed out locally",
         description: "You've been signed out, though there was a server issue.",
-        variant: "default", // Changed from destructive since this is expected behavior
+        variant: "default",
       });
     }
   };
 
   // Get first name only for the welcome message
   const firstName = profile?.first_name || user?.user_metadata?.first_name || user?.user_metadata?.name?.split(' ')[0] || 'User';
-  
-  console.log('🔍 MainNav render - User:', !!user);
-  console.log('🔍 MainNav render - Profile:', !!profile);
-  console.log('🔍 MainNav render - Is admin user:', isAdminUser);
 
   return (
     <header className="sticky top-0 z-40 w-full border-b bg-background">
@@ -140,10 +119,7 @@ const MainNav = () => {
             <Button 
               variant="ghost" 
               size="icon"
-              onClick={() => {
-                console.log('Search button clicked, opening dialog');
-                setSearchOpen(true);
-              }}
+              onClick={() => setSearchOpen(true)}
             >
               <Search className="h-5 w-5" />
             </Button>

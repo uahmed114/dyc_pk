@@ -40,14 +40,12 @@ export interface RawLawyerData {
 // Test connection using raw SQL
 const testDatabaseConnection = async () => {
   try {
-    console.log('🧪 Testing lawyers table connection...');
     // Direct raw query approach
     const result = await supabase.from('lawyers' as any).select('*').limit(1);
     if (result.error) {
       console.error('❌ Raw query failed:', result.error);
       return false;
     }
-    console.log('✅ Raw query successful, sample record:', result.data?.[0]);
     return true;
   } catch (error) {
     console.error('💥 Database connection test error:', error);
@@ -62,7 +60,6 @@ export const searchLawyersTable = async (filters: {
   offset?: number;
 } = {}) => {
   try {
-    console.log('🔍 searchLawyersTable called with filters:', filters);
     
     // Test connection first
     await testDatabaseConnection();
@@ -73,12 +70,10 @@ export const searchLawyersTable = async (filters: {
 
     // Add search filters
     if (filters.searchTerm) {
-      console.log('Adding search term filter:', filters.searchTerm);
       query = query.or(`name.ilike.%${filters.searchTerm}%,firm.ilike.%${filters.searchTerm}%,specialization.ilike.%${filters.searchTerm}%`);
     }
 
     if (filters.locationTerm) {
-      console.log('Adding location term filter:', filters.locationTerm);
       query = query.or(`city.ilike.%${filters.locationTerm}%,state.ilike.%${filters.locationTerm}%`);
     }
 
@@ -90,10 +85,8 @@ export const searchLawyersTable = async (filters: {
       query = query.range(filters.offset, (filters.offset || 0) + (filters.limit || 20) - 1);
     }
 
-    console.log('📡 Executing Supabase query...');
     const { data, error, count } = await query;
     
-    console.log('📊 Query results:', { 
       dataLength: data?.length || 0, 
       count, 
       error: error?.message,
@@ -106,13 +99,10 @@ export const searchLawyersTable = async (filters: {
     }
 
     if (!data || data.length === 0) {
-      console.log('⚠️ No data returned from lawyers table');
       return { data: [], count: 0 };
     }
 
-    console.log('🔄 Transforming lawyer data...');
     const transformedLawyers = transformLawyersTableData(data as unknown as RawLawyerData[]);
-    console.log('✅ Transformed lawyers:', transformedLawyers.length);
     
     return { 
       data: transformedLawyers, 
@@ -126,7 +116,6 @@ export const searchLawyersTable = async (filters: {
 
 export const getLawyerById = async (lawyerId: string) => {
   try {
-    console.log('🔍 Getting lawyer by ID:', lawyerId);
     
     const { data, error } = await supabase
       .from('lawyers' as any)
@@ -140,11 +129,9 @@ export const getLawyerById = async (lawyerId: string) => {
     }
 
     if (!data) {
-      console.log('⚠️ No lawyer found with ID:', lawyerId);
       return null;
     }
 
-    console.log('✅ Lawyer found:', (data as any)?.name);
     return transformSingleLawyer(data as unknown as RawLawyerData);
   } catch (error) {
     console.error('💥 Error in getLawyerById:', error);
@@ -180,13 +167,11 @@ export const getLawyersTableCount = async (filters: {
 };
 
 const transformLawyersTableData = (lawyersData: RawLawyerData[]): LawyerProfile[] => {
-  console.log('🔄 Starting transformation of', lawyersData.length, 'lawyers');
   return lawyersData.map(transformSingleLawyer);
 };
 
 export const transformSingleLawyer = (lawyer: RawLawyerData): LawyerProfile => {
   try {
-    console.log('🔄 Transforming lawyer:', lawyer?.name || 'Unknown');
 
     // Safely extract practice areas
     const practiceAreas = [
@@ -238,7 +223,6 @@ export const transformSingleLawyer = (lawyer: RawLawyerData): LawyerProfile => {
       businessName: lawyer?.firm || undefined
     };
 
-    console.log('✅ Transformed lawyer successfully:', transformed.name);
     return transformed;
   } catch (error) {
     console.error('💥 Error transforming lawyer:', error, lawyer);

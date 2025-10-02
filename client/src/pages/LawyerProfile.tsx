@@ -13,7 +13,6 @@ import { ErrorBoundary } from '@/components/ui/error-boundary';
 const LawyerProfilePageContent = () => {
   const { lawyerId } = useParams<{ lawyerId: string }>();
   
-  console.log('🏃 LawyerProfile page loaded with lawyerId:', lawyerId);
   
   const {
     lawyer,

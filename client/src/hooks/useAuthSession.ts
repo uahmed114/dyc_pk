@@ -14,9 +14,6 @@ export function useAuthSession() {
   useEffect(() => {
     const { data: { subscription } } = supabase.auth.onAuthStateChange(
       (event, newSession) => {
-        console.log('🔍 useAuthSession: Auth state change event:', event);
-        console.log('🔍 useAuthSession: New session exists:', !!newSession);
-        console.log('🔍 useAuthSession: New user exists:', !!newSession?.user);
         
         setSession(newSession);
         setUser(newSession?.user ?? null);
@@ -29,7 +26,6 @@ export function useAuthSession() {
     );
 
     supabase.auth.getSession().then(({ data: { session: initialSession } }) => {
-      console.log('🔍 useAuthSession: Initial session loaded:', !!initialSession);
       setSession(initialSession);
       setUser(initialSession?.user ?? null);
       setLoading(false);

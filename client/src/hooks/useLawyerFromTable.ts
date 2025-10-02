@@ -29,8 +29,6 @@ export const useLawyerFromTable = (lawyerId: string | undefined) => {
         
         // Decode the URL parameter to handle encoded lawyer IDs
         const decodedLawyerId = decodeURIComponent(lawyerId);
-        console.log('🔍 Looking for lawyer with name_label:', decodedLawyerId);
-        console.log('🔍 Original lawyerId param:', lawyerId);
         
         const { data: rawData, error: rawError } = await supabaseClient
           .from('lawyers')
@@ -39,8 +37,6 @@ export const useLawyerFromTable = (lawyerId: string | undefined) => {
           .maybeSingle(); // Use maybeSingle instead of single to avoid throwing on no results
 
         if (rawError || !rawData) {
-          console.log('❌ Lawyer not found:', rawError?.message || 'No data returned');
-          console.log('❌ Attempted lookup for:', decodedLawyerId);
           setError(`Lawyer not found: ${decodedLawyerId}`);
           return;
         }

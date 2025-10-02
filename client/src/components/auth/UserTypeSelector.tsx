@@ -14,9 +14,6 @@ const UserTypeSelector = () => {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const { toast } = useToast();
 
-  console.log('UserTypeSelector - Current userType:', userType);
-  console.log('UserTypeSelector - Current profile:', profile);
-  console.log('UserTypeSelector - Selected type:', selectedType);
 
   const handleSubmit = async () => {
     if (selectedType === userType) {

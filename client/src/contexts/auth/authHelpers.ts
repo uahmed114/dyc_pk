@@ -7,10 +7,8 @@ import { extractNameFromMetadata, shouldUpdateProfileWithMetadata } from './Auth
 
 export const fetchUserProfile = async (userId: string): Promise<Profile | null> => {
   try {
-    console.log('Fetching profile for user ID:', userId);
     // const data = await authService.fetchProfile(userId); // Disabled
     const data = null;
-    console.log('Fetched profile data:', data);
     
     let profileData: Profile | null = null;
     
@@ -38,7 +36,6 @@ export const updateProfileWithMetadata = async (
   const { firstName, lastName } = extractNameFromMetadata(user);
   
   if (shouldUpdateProfileWithMetadata(profileData, firstName, lastName)) {
-    console.log('Updating profile with name from metadata:', firstName, lastName);
     try {
       // await authService.updateProfileInfo(...); // Disabled
       toast({

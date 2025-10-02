@@ -51,7 +51,6 @@ export const MarkdownEditor: React.FC<MarkdownEditorProps> = ({
 ## Code Blocks
 \`\`\`javascript
 const example = "Hello World";
-console.log(example);
 \`\`\`
 
 ## Blockquotes

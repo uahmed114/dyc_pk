@@ -102,7 +102,6 @@ const BulkUploadManager = () => {
         try {
           const csvData = await file.text();
           
-          console.log(`Starting upload for ${stateCode} (${file.name})`);
           
           const { data, error } = await supabase.functions.invoke('bulk-upload-lawyers', {
             body: {
