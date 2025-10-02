@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -14,17 +14,19 @@ import { queryClient } from '@/lib/queryClient';
 
 interface CreateAppointmentDialogProps {
   triggerButton?: React.ReactNode;
+  defaultClientId?: string;
+  defaultCaseId?: string;
 }
 
-export const CreateAppointmentDialog = ({ triggerButton }: CreateAppointmentDialogProps) => {
+export const CreateAppointmentDialog = ({ triggerButton, defaultClientId, defaultCaseId }: CreateAppointmentDialogProps) => {
   const [open, setOpen] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const { user } = useAuth();
   const { toast } = useToast();
 
   const [formData, setFormData] = useState({
-    clientId: '',
-    caseId: '',
+    clientId: defaultClientId || '',
+    caseId: defaultCaseId || '',
     title: '',
     description: '',
     startDate: '',
@@ -34,7 +36,38 @@ export const CreateAppointmentDialog = ({ triggerButton }: CreateAppointmentDial
     meetingType: 'in-person' as 'in-person' | 'video' | 'phone',
   });
 
-  // Fetch lawyer's cases to get clients
+  // Reset form when dialog opens/closes
+  useEffect(() => {
+    if (open) {
+      // When opening, set defaults and clear other fields
+      setFormData({
+        clientId: defaultClientId || '',
+        caseId: defaultCaseId || '',
+        title: '',
+        description: '',
+        startDate: '',
+        startTime: '',
+        endTime: '',
+        location: '',
+        meetingType: 'in-person',
+      });
+    } else {
+      // When closing, reset to defaults (clears any stale values)
+      setFormData({
+        clientId: defaultClientId || '',
+        caseId: defaultCaseId || '',
+        title: '',
+        description: '',
+        startDate: '',
+        startTime: '',
+        endTime: '',
+        location: '',
+        meetingType: 'in-person',
+      });
+    }
+  }, [open, defaultClientId, defaultCaseId]);
+
+  // Fetch lawyer's cases to get clients (all statuses, not just open)
   const { data: cases = [] } = useQuery({
     queryKey: ['/api/lawyer/cases', user?.id],
     queryFn: async () => {
@@ -53,7 +86,6 @@ export const CreateAppointmentDialog = ({ triggerButton }: CreateAppointmentDial
           )
         `)
         .eq('lawyer_id', user.id)
-        .eq('status', 'open')
         .order('created_at', { ascending: false });
 
       if (error) throw error;
@@ -175,8 +207,8 @@ export const CreateAppointmentDialog = ({ triggerButton }: CreateAppointmentDial
 
       setOpen(false);
       setFormData({
-        clientId: '',
-        caseId: '',
+        clientId: defaultClientId || '',
+        caseId: defaultCaseId || '',
         title: '',
         description: '',
         startDate: '',

@@ -29,6 +29,7 @@ import { Case } from '@/types/lawyer-client-platform';
 import { useToast } from '@/hooks/use-toast';
 import MainNav from '@/components/navigation/main-nav';
 import Footer from '@/components/footer';
+import { CreateAppointmentDialog } from '@/components/lawyer/CreateAppointmentDialog';
 
 const CaseDetailPage = () => {
   const { id } = useParams<{ id: string }>();
@@ -212,6 +213,16 @@ const CaseDetailPage = () => {
                 Messages
               </Link>
             </Button>
+            <CreateAppointmentDialog 
+              defaultClientId={case_.client_id}
+              defaultCaseId={case_.id}
+              triggerButton={
+                <Button variant="outline" data-testid="button-create-appointment-from-case">
+                  <CalendarDays className="h-4 w-4 mr-2" />
+                  Create Appointment
+                </Button>
+              }
+            />
             {!isEditing ? (
               <Button onClick={() => setIsEditing(true)}>
                 <Edit className="h-4 w-4 mr-2" />
