@@ -4,3 +4,13 @@ dist
 server/public
 vite.config.ts.*
 *.tar.gz
+
+# Environment files
+.env
+.env.*
+.env.local
+.replit
+
+# Logs
+/tmp/logs/
+*.log
